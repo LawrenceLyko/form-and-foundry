@@ -121,12 +121,12 @@
       {
         "name": "Shade 1 (Accessible Orange)",
         "hex": "#D25B30",
-        "use": "Headings on Off White (AA compliance)"
+        "use": "Large headings & UI on Off White (3.65:1 AA Large / UI only)"
       },
       {
         "name": "Shade 2 (Deep Rust)",
         "hex": "#A44B2A",
-        "use": "Small text and rules on Off White"
+        "use": "Body text, small text & rules on Off White (5.33:1 AA compliant)"
       },
       {
         "name": "Tint 1 (Light Orange)",

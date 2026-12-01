@@ -20,10 +20,7 @@ This interactive brand guideline web portal showcases the complete brand identit
 
 ## 🚀 Local Quick Start
 
-The local server is running at:
-**[http://localhost:3000](http://localhost:3000)**
-
-To run or restart the server manually:
+To run a local static server from the repository root:
 ```bash
 cd form-and-foundry
 python3 -m http.server 3000
@@ -57,7 +54,7 @@ Then open [http://localhost:3000](http://localhost:3000) in any browser.
 4. **04 Colour System**:
    - Brand Ratio: **50% Charcoal** (`#1C1B1A`), **35% Off White** (`#F7F5F0`), **15% Warm Orange** (`#FF6B35`).
    - CMYK, RGB, HEX, and Pantone specifications.
-   - **Live WCAG Contrast Matrix**: AAA (14.8:1) for Charcoal/Off White; AA Accessible Shades (Shade 1 `#D25B30`, Shade 2 `#A44B2A`) for light grounds.
+   - **Live WCAG Contrast Matrix**: AAA (**15.78:1**) for Charcoal (`#1C1B1A`) / Off White (`#F7F5F0`); **6.07:1** (AA) for Warm Orange (`#FF6B35`) on Charcoal; **3.65:1** (AA Large Text / UI ≥3:1 only) for Shade 1 (`#D25B30`) on Off White; **5.33:1** (AA Body Text ≥4.5:1) for Shade 2 (`#A44B2A`) on Off White.
    - Approved vs Prohibited Color Combinations.
    - Extended Palette (Tints & Shades).
 
@@ -162,5 +159,5 @@ form-and-foundry/
 ## 🛠 Credits
 
 - **Brand Strategy & Design**: **Lyko Artistry** (Accra, Ghana)
-- **Client**: **Form & Foundry**
+- **Project type**: Self-initiated concept brand by Lyko Artistry
 - **Guideline Edition**: Version 1.0 (Illustrator Rebuild Edition, October 2026)

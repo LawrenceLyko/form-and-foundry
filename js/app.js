@@ -566,7 +566,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const fg = contrastCustomFg.value;
     const bg = contrastCustomBg.value;
     const ratio = getContrast(hexToRgb(fg), hexToRgb(bg));
-    const formatted = ratio.toFixed(1) + ':1';
+    const formatted = ratio.toFixed(2) + ':1';
     customContrastVal.textContent = formatted;
 
     contrastPreviewBox.style.color = fg;
@@ -586,6 +586,32 @@ document.addEventListener('DOMContentLoaded', () => {
       customContrastBadge.textContent = 'Fail WCAG (< 3.0:1)';
     }
   }
+
+  // Dynamically hydrate static contrast matrix rows using WCAG 2.1 formula
+  document.querySelectorAll('.contrast-row[data-contrast-fg][data-contrast-bg]').forEach(row => {
+    const fg = row.getAttribute('data-contrast-fg');
+    const bg = row.getAttribute('data-contrast-bg');
+    if (!fg || !bg) return;
+    const ratio = getContrast(hexToRgb(fg), hexToRgb(bg));
+    const ratioEl = row.querySelector('.js-contrast-ratio');
+    const badgeEl = row.querySelector('.js-contrast-badge');
+    if (ratioEl) ratioEl.textContent = ratio.toFixed(2) + ':1';
+    if (badgeEl) {
+      if (ratio >= 7) {
+        badgeEl.textContent = 'Pass AAA (Enhanced)';
+        badgeEl.className = 'contrast-badge pass-aaa js-contrast-badge';
+      } else if (ratio >= 4.5) {
+        badgeEl.textContent = 'Pass AA (Body Text)';
+        badgeEl.className = 'contrast-badge pass-aa js-contrast-badge';
+      } else if (ratio >= 3) {
+        badgeEl.textContent = 'Pass AA Large / UI';
+        badgeEl.className = 'contrast-badge pass-aa js-contrast-badge';
+      } else {
+        badgeEl.textContent = 'Fail (Display Only)';
+        badgeEl.className = 'contrast-badge fail js-contrast-badge';
+      }
+    }
+  });
 
   if (contrastCustomFg && contrastCustomBg) {
     contrastCustomFg.addEventListener('input', updateContrastTest);

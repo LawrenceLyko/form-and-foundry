@@ -703,14 +703,14 @@
             <div style="height:48px;background:#D25B30;border-radius:var(--radius-sm);margin-bottom:1rem;"></div>
             <div style="font-size:0.875rem;font-weight:700;">Shade 1 (Accessible Orange)</div>
             <div style="font-family:monospace;font-size:0.8rem;color:var(--color-orange);margin:0.25rem 0;">#D25B30</div>
-            <div style="font-size:0.75rem;color:var(--text-muted);">Large headings on Off-White (4.5:1 AA compliant)</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);">Large headings &amp; UI on Off-White (3.65:1 AA Large / UI only)</div>
           </div>
 
           <div class="brand-card" style="cursor:pointer;" onclick="copyText('#A44B2A', 'Copied Shade 2')">
             <div style="height:48px;background:#A44B2A;border-radius:var(--radius-sm);margin-bottom:1rem;"></div>
             <div style="font-size:0.875rem;font-weight:700;">Shade 2 (Deep Rust)</div>
             <div style="font-family:monospace;font-size:0.8rem;color:var(--color-orange);margin:0.25rem 0;">#A44B2A</div>
-            <div style="font-size:0.75rem;color:var(--text-muted);">Small text on Off-White (7.0:1 AAA compliant)</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);">Body &amp; small text on Off-White (5.33:1 AA compliant)</div>
           </div>
 
           <div class="brand-card" style="cursor:pointer;" onclick="copyText('#FF8559', 'Copied Tint 1')">
@@ -736,7 +736,7 @@
             <div class="card-label">Accessibility Audit</div>
             <h3 style="font-size:1.5rem;font-weight:800;">WCAG 2.1 Contrast Standards</h3>
             <p class="card-text" style="max-width:640px;margin-top:0.5rem;">
-              Strict adherence to readable contrast. Pure Warm Orange (#FF6B35) on Off White achieves only <strong>2.6:1</strong>, failing body text requirements — use Shade 1 (#D25B30) or Charcoal text instead.
+              Strict adherence to readable contrast. Pure Warm Orange (#FF6B35) on Off White achieves only <strong>2.60:1</strong>, failing AA text requirements — use Shade 1 (#D25B30, 3.65:1) for large headings/UI only, Shade 2 (#A44B2A, 5.33:1) for body text, or Charcoal (#1C1B1A, 15.78:1).
             </p>
           </div>
 
@@ -747,7 +747,7 @@
               <input type="color" id="contrast-fg" value="#FF6B35" title="Foreground Color" style="cursor:pointer;width:38px;height:38px;border:none;background:none;">
               <span style="font-size:0.8rem;">on</span>
               <input type="color" id="contrast-bg" value="#1C1B1A" title="Background Color" style="cursor:pointer;width:38px;height:38px;border:none;background:none;">
-              <div id="custom-contrast-ratio" style="font-family:monospace;font-size:1.1rem;font-weight:800;margin-left:auto;">5.4:1</div>
+              <div id="custom-contrast-ratio" style="font-family:monospace;font-size:1.1rem;font-weight:800;margin-left:auto;">6.07:1</div>
             </div>
             <div id="custom-contrast-badge" class="contrast-badge pass-aa">Pass AA</div>
             <div id="contrast-preview-sample" style="padding:0.5rem;border-radius:4px;font-size:0.8125rem;font-weight:700;text-align:center;">
@@ -756,47 +756,58 @@
           </div>
         </div>
 
-        <div class="contrast-row">
+        <div class="contrast-row" data-contrast-fg="#1C1B1A" data-contrast-bg="#F7F5F0">
           <div>
             <strong>Charcoal on Off White</strong>
             <div style="font-size:0.8rem;color:var(--text-muted);">#1C1B1A on #F7F5F0 — Primary editorial &amp; body text</div>
           </div>
           <div style="display:flex;align-items:center;gap:1.5rem;">
-            <span style="font-family:monospace;font-weight:700;">16.2:1</span>
-            <span class="contrast-badge pass-aaa">Pass AAA (Enhanced)</span>
+            <span class="js-contrast-ratio" style="font-family:monospace;font-weight:700;">15.78:1</span>
+            <span class="contrast-badge pass-aaa js-contrast-badge">Pass AAA (Enhanced)</span>
           </div>
         </div>
 
-        <div class="contrast-row">
+        <div class="contrast-row" data-contrast-fg="#FF6B35" data-contrast-bg="#1C1B1A">
           <div>
             <strong>Warm Orange on Charcoal</strong>
             <div style="font-size:0.8rem;color:var(--text-muted);">#FF6B35 on #1C1B1A — Hero buttons, active tags, emphasis</div>
           </div>
           <div style="display:flex;align-items:center;gap:1.5rem;">
-            <span style="font-family:monospace;font-weight:700;">5.4:1</span>
-            <span class="contrast-badge pass-aa">Pass AA (Standard)</span>
+            <span class="js-contrast-ratio" style="font-family:monospace;font-weight:700;">6.07:1</span>
+            <span class="contrast-badge pass-aa js-contrast-badge">Pass AA (Standard)</span>
           </div>
         </div>
 
-        <div class="contrast-row">
+        <div class="contrast-row" data-contrast-fg="#A44B2A" data-contrast-bg="#F7F5F0">
           <div>
-            <strong>Shade 1 on Off White (Decision 2 Fix)</strong>
-            <div style="font-size:0.8rem;color:var(--text-muted);">#D25B30 on #F7F5F0 — Large headings and titles on light pages</div>
+            <strong>Shade 2 on Off White (Body Text Fix)</strong>
+            <div style="font-size:0.8rem;color:var(--text-muted);">#A44B2A on #F7F5F0 — Body text, links &amp; captions on light pages</div>
           </div>
           <div style="display:flex;align-items:center;gap:1.5rem;">
-            <span style="font-family:monospace;font-weight:700;">4.5:1</span>
-            <span class="contrast-badge pass-aa">Pass AA (Large Text)</span>
+            <span class="js-contrast-ratio" style="font-family:monospace;font-weight:700;">5.33:1</span>
+            <span class="contrast-badge pass-aa js-contrast-badge">Pass AA (Body Text)</span>
           </div>
         </div>
 
-        <div class="contrast-row">
+        <div class="contrast-row" data-contrast-fg="#D25B30" data-contrast-bg="#F7F5F0">
+          <div>
+            <strong>Shade 1 on Off White (Large / UI Only)</strong>
+            <div style="font-size:0.8rem;color:var(--text-muted);">#D25B30 on #F7F5F0 — Large headings (≥18pt / 14pt bold) &amp; UI components only</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:1.5rem;">
+            <span class="js-contrast-ratio" style="font-family:monospace;font-weight:700;">3.65:1</span>
+            <span class="contrast-badge pass-aa js-contrast-badge">Pass AA Large / UI</span>
+          </div>
+        </div>
+
+        <div class="contrast-row" data-contrast-fg="#FF6B35" data-contrast-bg="#F7F5F0">
           <div>
             <strong>Warm Orange on Off White (Warning)</strong>
-            <div style="font-size:0.8rem;color:var(--text-muted);">#FF6B35 on #F7F5F0 — Only allowed for graphic fills &amp; large displays</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">#FF6B35 on #F7F5F0 — Fails AA text; graphic fills &amp; accents only</div>
           </div>
           <div style="display:flex;align-items:center;gap:1.5rem;">
-            <span style="font-family:monospace;font-weight:700;">2.6:1</span>
-            <span class="contrast-badge fail">Fail (Display Only)</span>
+            <span class="js-contrast-ratio" style="font-family:monospace;font-weight:700;">2.60:1</span>
+            <span class="contrast-badge fail js-contrast-badge">Fail (Display Only)</span>
           </div>
         </div>
       </div>
